@@ -101,7 +101,7 @@ class BusinessStageTest extends TestCase
     {
         $this->get('/demo/catalog?lang=en')
             ->assertOk()
-            ->assertSee('We have 2 items, from IDR 32.000')
+            ->assertSee('We have 2 offerings, from IDR 32.000')
             ->assertSee('Logo')
             ->assertSee('Rush Add-on')
             ->assertDontSee('Retired Offer');
@@ -114,12 +114,12 @@ class BusinessStageTest extends TestCase
             ->assertSee('Logo')
             ->assertSee('IDR 32.000')
             ->assertSee('A logo for your business.')
-            ->assertSee('Milk')
+            ->assertSee('Appointment first')
             ->assertSee('Signature')
-            ->assertSee('Contains: milk.')
+            ->assertSee('Good to know: appointment first.')
             ->assertSee('images/catalog/logo-design.webp', false);
 
-        $this->get('/demo/catalog/rush-addon?lang=en')->assertOk()->assertSee('Sold out today');
+        $this->get('/demo/catalog/rush-addon?lang=en')->assertOk()->assertSee('Unavailable today');
 
         $this->get('/demo/catalog/retired')->assertNotFound();
         $this->get('/demo/catalog/nothing-here')->assertNotFound();
@@ -127,12 +127,12 @@ class BusinessStageTest extends TestCase
 
     public function test_the_service_scenes_show_capacity_and_fees(): void
     {
-        $this->get('/demo/service?lang=en')->assertOk()->assertSee('Workshop Room')->assertSee('Here is our service area, Garden Terrace.');
+        $this->get('/demo/service?lang=en')->assertOk()->assertSee('Workshop Room')->assertSee('Here is our service area, Workshop Room.');
 
         $this->get('/demo/service/workshop-room?lang=en')
             ->assertOk()
             ->assertSee('Workshop Room')
-            ->assertSee('Pet friendly')
+            ->assertSee('Projector')
             ->assertSee('There is no booking fee.')
             ->assertSee('area=workshop-room', false);
 

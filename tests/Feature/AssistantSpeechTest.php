@@ -134,7 +134,7 @@ class AssistantSpeechTest extends TestCase
         $reply = "## Our catalog\n\nTry the **Logo Design**:\n- Clear and simple\n- Delivered *online*\n1. Order at the desk\n\n---\n`Enjoy`";
 
         $this->assertSame(
-            'Our catalog. Try the Logo Design: Clear and simple. Served hot. Order at the desk. Enjoy.',
+            'Our catalog. Try the Logo Design: Clear and simple. Delivered online. Order at the desk. Enjoy.',
             SpeechText::from($reply),
         );
     }

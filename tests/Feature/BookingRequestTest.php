@@ -73,7 +73,7 @@ class BookingRequestTest extends TestCase
             ->assertJsonStructure(['reference', 'handover' => ['whatsapp_url', 'phone_url', 'email_url']]);
 
         $booking = Booking::firstOrFail();
-        $this->assertStringStartsWith('RS-', $booking->reference);
+        $this->assertStringStartsWith('BK-', $booking->reference);
         $this->assertSame('consultation', $booking->purpose);
         $this->assertSame('Bring a demo unit please', $booking->notes);
         $this->assertSame(1, SlotInventory::where('service_area_id', $this->studio->id)->where('time_slot', '11:00')->value('reserved_units'));
