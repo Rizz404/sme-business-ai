@@ -330,6 +330,18 @@ class AssistantChatTest extends TestCase
         $this->assertStringNotContainsString('+6281234', $prompt);
     }
 
+    public function test_the_assistant_knows_the_real_catalog_names_without_a_tool_call(): void
+    {
+        $this->business->catalogItems()->create(['name' => 'Hidden Item', 'slug' => 'hidden-item', 'category' => 'product', 'price' => 32000, 'requirements' => ['appointment'], 'tags' => ['popular'], 'is_active' => false]);
+        $this->fakeReply();
+
+        $this->postJson('/demo/assistant/message', ['guest_token' => $this->startConversation(), 'message' => 'What do you offer?'])->assertOk();
+
+        $prompt = $this->systemPromptOfLastRequest();
+        $this->assertStringContainsString('Catalog items (use these names and slugs): Logo Design (logo-design)', $prompt);
+        $this->assertStringNotContainsString('Hidden Item', $prompt);
+    }
+
     public function test_unknown_items_and_invalid_scenes_are_not_trusted(): void
     {
         $this->fakeReply();

@@ -6,6 +6,7 @@
         "service_area": "Selected service area: {value}",
         "facility": "Selected facility: {value}",
         "booking_draft": "Booking draft on screen: {value}",
+        "catalog": "Catalog items (use these names and slugs): {value}",
         "guidance": "Scene guidance: {value}",
         "none": "none"
     },
