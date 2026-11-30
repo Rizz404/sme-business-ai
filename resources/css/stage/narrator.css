@@ -151,6 +151,9 @@
 }
 
 .narrator-actions button {
+    min-height: 24px;
+    margin-block: -5px;
+    padding-inline: 2px;
     font-size: 12px;
     font-weight: 600;
     color: var(--accent-deep);
