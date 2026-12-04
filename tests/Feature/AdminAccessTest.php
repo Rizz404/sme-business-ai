@@ -102,6 +102,13 @@ class AdminAccessTest extends TestCase
 
         $this->assertSame(Booking::STATUS_CANCELLED, $booking->fresh()->status);
         $this->assertSame(0, SlotInventory::firstOrFail()->reserved_units);
+
+        $this->actingAs($this->staff)
+            ->patch(route('admin.bookings.status', $booking), ['status' => 'confirmed'])
+            ->assertSessionHasErrors('status');
+
+        $this->assertSame(Booking::STATUS_CANCELLED, $booking->fresh()->status);
+        $this->assertSame(0, SlotInventory::firstOrFail()->reserved_units);
     }
 
     public function test_staff_cannot_open_or_answer_another_businesses_handover(): void
