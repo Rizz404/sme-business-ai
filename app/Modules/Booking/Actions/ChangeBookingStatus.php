@@ -4,6 +4,7 @@ namespace App\Modules\Booking\Actions;
 
 use App\Models\Booking;
 use App\Models\SlotInventory;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Confirms or cancels a booking request. Cancelling gives the held slot
@@ -13,6 +14,11 @@ class ChangeBookingStatus
 {
     public function handle(Booking $booking, string $status): Booking
     {
+        // Its slot was given back on cancel; reopening would hold nothing and let the slot be sold twice.
+        if ($booking->status === Booking::STATUS_CANCELLED && $status !== Booking::STATUS_CANCELLED) {
+            throw ValidationException::withMessages(['status' => 'A cancelled booking cannot be reopened. Create a new request to check capacity again.']);
+        }
+
         if ($status === Booking::STATUS_CANCELLED && $booking->status !== Booking::STATUS_CANCELLED) {
             $this->releaseUnit($booking);
         }
